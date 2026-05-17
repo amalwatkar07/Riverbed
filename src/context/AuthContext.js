@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { onAuthChange } from "@/lib/firebase";
+import { onAuthChange } from "@/lib/supabase";
 
 const GUEST_USER = {
   uid: "guest",
@@ -31,12 +31,17 @@ export function AuthProvider({ children }) {
       }
     } catch {}
 
-    // Try Firebase auth — if it fails (no config), just stop loading
+    // Try Supabase auth — if it fails (no config), just stop loading
     try {
       const unsub = onAuthChange((u) => {
         setUser(u);
         setLoading(false);
       });
+      // If onAuthChange returns immediately (no supabase), stop loading
+      if (!unsub || typeof unsub !== "function") {
+        setLoading(false);
+        return;
+      }
       return unsub;
     } catch {
       setLoading(false);

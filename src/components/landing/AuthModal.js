@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { registerUser, loginUser, resetPassword } from "@/lib/firebase";
+import { registerUser, loginUser, resetPassword } from "@/lib/supabase";
 import styles from "./AuthModal.module.css";
 
 const MODES = { SIGN_IN: "sign_in", SIGN_UP: "sign_up", RESET: "reset" };

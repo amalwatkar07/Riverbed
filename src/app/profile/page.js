@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import { logoutUser } from "@/lib/firebase";
+import { logoutUser } from "@/lib/supabase";
 import styles from "./profile.module.css";
 
 export default function ProfilePage() {
