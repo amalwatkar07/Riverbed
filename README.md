@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌊 Riverbed
+**Where Stories Come Alive**
 
-## Getting Started
+Riverbed is a next-generation professional writing and storytelling platform designed to give creators absolute control over their editorial layouts. Inspired by premium magazine aesthetics, Riverbed breaks free from rigid grid systems, offering a dynamic, physics-like text engine where words naturally wrap around visual elements.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 💡 The Idea
+Traditional web editors force content into strict blocks—text here, image there. Riverbed envisions a workspace where text and media interact organically. By treating images, stickers, and media objects as physical obstacles on a canvas, Riverbed allows text to flow seamlessly around them in real time.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Whether you're crafting an immersive blog post, a digital zine, or a visually rich article, Riverbed ensures your words and visuals harmonize beautifully without the constraints of standard text editors.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ Existing Features
 
-## Learn More
+### 🖋️ Dynamic Editorial Layout Engine
+- **Pretext Integration**: Powered by `@chenglou/pretext`, Riverbed implements a sophisticated algorithm to calculate horizontal segments on the fly.
+- **True Both-Side Wrapping**: Text isn't just pushed to one side; it actively fills all available space on both the left and right of an obstacle, moving to the next line only when full.
+- **Real-Time Reflow**: Drag, drop, and resize objects. The text reacts and reshapes instantly as objects move across the document.
 
-To learn more about Next.js, take a look at the following resources:
+### 🎨 Rich Media & Canvas Controls
+- **Interactive Obstacles**: Upload images or drop curated stickers directly onto the canvas. 
+- **Full Formatting Toolbar**: Complete rich text formatting with Google Fonts support, custom colors, sizing, and alignment.
+- **Smart Elements Insertion**: Quickly add structured elements like headings, blockquotes, code snippets, dividers, and multi-column layouts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ☁️ Robust Persistence
+- **Supabase Backend**: Fully integrated with Supabase for user authentication, real-time database CRUD operations, and media storage.
+- **Offline & Guest Mode Fallback**: Not logged in? No internet? No problem. Riverbed intelligently falls back to `localStorage`, even resizing and compressing images to base64 on-the-fly to ensure your drafts are safely saved without exceeding browser quotas.
+- **Debounced Auto-Save**: Never lose a keystroke. The editor saves your project automatically in the background.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🚀 Future Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+We are constantly flowing forward. Here are the features planned for the future of Riverbed:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **👥 Real-time Collaboration**: Multiplayer editing allowing multiple authors to write, edit, and place objects on the same canvas simultaneously (like Google Docs or Figma).
+- **📖 Interactive Reader Mode**: "Drag-while-reading" capabilities. Let your audience interact with your published stories by dragging objects and watching the text reflow live.
+- **📤 Advanced Export Options**: Export your beautifully crafted stories into PDF, EPUB, or clean static HTML.
+- **🤖 AI Editorial Assistant**: Context-aware writing tools to suggest continuations, adjust tone, or recommend optimal object placement for maximum readability.
+- **🎨 Custom Theming**: Allow creators to define custom CSS themes (dark mode, sepia, magazine styles) for their published articles.
+- **🕰️ Version Control**: Complete revision history for your stories, allowing you to branch timelines and revert to past states.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Framework**: Next.js (App Router)
+- **Styling**: Vanilla CSS Modules (Custom Design System)
+- **Backend & Storage**: Supabase
+- **Layout Engine**: `@chenglou/pretext` for advanced geometry-based text segment filling
+- **Icons**: Font Awesome
+
+---
+
+## 💻 Running Locally
+
+1. **Clone the repository**
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+3. **Configure Environment variables**:
+   Create a `.env.local` file with your Supabase credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+5. Open [http://localhost:3000](http://localhost:3000)
+
+---
+*Built with ❤️ for storytellers.*
